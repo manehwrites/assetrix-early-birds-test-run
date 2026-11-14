@@ -6,6 +6,10 @@ Before starting, I read the relevant values from the contracts. Backing per toke
 
 I ran the route by calling the protocol contracts directly from my test wallet, using exactly the calls made by the holder account’s buttons. This means every step is verifiable on the explorer. The wallet address above appears as the sender on every linked transaction.
 
+![The test wallet on the explorer, showing the transactions of this run](wallet-transactions.jpg)
+
+*The test wallet on the Arbitrum Sepolia explorer (Blockscout mirror of the same chain data), showing its transactions — the vote, close, redeemPosition, split and mint of this run among them.*
+
 1. I made one draw from the test-funds faucet. It credited 10,000 tUSDC to my wallet, and the shared daily allowance fell by exactly 10,000, from $1,200,000 to $1,190,000, as described in the guide. The transaction is [the test-funds draw](https://sepolia.arbiscan.io/tx/0x19056872d48c98838aeeb5f4f277ff95dc6cdfb8b9619d73086faaa8ecfc367e).
 
 2. I approved the required token amount in [the approval transaction](https://sepolia.arbiscan.io/tx/0xaa33b41b144feff73012cbd00bfb27daf56b620ffe90ad0e5019af904548cc50). I then deposited 1,000 tUSDC, opening position 22 in [the deposit transaction](https://sepolia.arbiscan.io/tx/0x5704f188e1387e7313f11aa0fbcb9dd41f421c44c1fa5506760a02484479a7fe). The position held 985.658716680752812 tUSDC of collateral and 19,561.455455421216534928 ASTRX, with a recorded cost basis of $0.050375163830567718.
