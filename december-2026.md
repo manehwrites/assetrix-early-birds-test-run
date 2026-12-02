@@ -1,0 +1,27 @@
+# Assetrix Early Birds test-run report — Maneh (December 2026)
+
+I ran the full test route for the Assetrix Early Birds programme a second time, for December, from my test wallet, 0x8740A2eeF3c911b41F55c99e122B9760C12598b3, on Arbitrum Sepolia on 2 December 2026. As in November, I checked the route against the testnet guide at assetrix.org/testnet/guide, the protocol pages on assetrix.org, and White Paper 2.6, and I ran the route by calling the contracts directly from the test wallet, using exactly the calls made by the holder account's buttons. Every step is verifiable through its linked transaction, and the wallet address above appears as the sender on each one.
+
+The wallet did not start empty this time. It carried over the balances left by the November run: 9,492.829358340376406 tUSDC, 9,780.727727710608267464 ASTRX and 9,770.727727710608267464 voting credits, with no open positions.
+
+Before starting, I read the relevant values from the contracts. Backing per token was $0.006082890721448096, the mint price was $0.050383170, the issuance fee rate was 1.4% at stage 2, the redemption fee was 0.9%, and the remaining test-funds daily allowance was $1,200,000, a shared limit in USD.
+
+1. I made one draw from the test-funds faucet. It credited 10,000 tUSDC to my wallet, and the shared daily allowance fell by exactly 10,000, from $1,200,000 to $1,190,000, as described in the guide. The transaction is [the test-funds draw](https://sepolia.arbiscan.io/tx/0xbf479758d3cbc3e81d3a61414c4df23935afee495c0eb1a96c2a5759d162b87e).
+
+2. I approved the required token amount in [the approval transaction](https://sepolia.arbiscan.io/tx/0x3592c5daa541a497b0e0a8d218b25e92cb733da26f1a7b529c4bdc299bce09f9). I then deposited 1,000 tUSDC, opening position 40 in [the deposit transaction](https://sepolia.arbiscan.io/tx/0x0c783033f94654c87ef5021c88cc5a1cb8a471b8355ec1e7227583f33239dcf8). The position held 985.444616635691576 tUSDC of collateral and 19,554.701902850990785799 ASTRX, with a recorded cost basis of $0.050384044732850819.
+
+The difference from the 1,000 deposited was exactly the two deductions quoted by the contract before signing: the 1.4% issuance fee, equal to 14 tUSDC, and a concentration surcharge of 0.555383364308424 tUSDC (0.0555383364308424%). The recorded cost basis sat between the mint price read just before the deposit, $0.050383170, and just after it, $0.050384911, because the Phase 1 curve prices a tranche progressively rather than at one flat price.
+
+3. I split position 40 into two in [the split transaction](https://sepolia.arbiscan.io/tx/0x1d89cb45531015b9570e3a093001519b3f007f1e6461b57622a1472fc8901e48). This produced positions 41 and 42. Each held exactly half of the collateral, 492.722308317845788 tUSDC, with the same currency and the same cost basis. The token amounts differed by a single wei — 9,777.350951425495392899 ASTRX in position 41 and 9,777.350951425495392900 in position 42 — because the position's total token count is an odd number of wei and cannot be halved exactly; the split rounds one side down and the other up, and nothing is lost.
+
+4. I redeemed position 41 in [the redemption transaction](https://sepolia.arbiscan.io/tx/0xf228307c1589ba5d80072e70f8599d1ee63988c4a559a552fde358887edd017b). It returned its full collateral of 492.722308317845788 tUSDC, with no fee taken. Redeeming a position pays its own collateral back in full. This differs from basket redemption of tokens, where the 0.9% redemption fee applies.
+
+5. I closed position 42 in [the close transaction](https://sepolia.arbiscan.io/tx/0xff445057572db0f5a3946929af7d5fb3a82998574254a0ffd3ec0e0497132909). The close issued all 9,777.350951425495392900 ASTRX in the position, with nothing withheld. Its cost basis, $0.050384044732850819, stood far above the backing per token, so the close was not dilutive. The voting-credit balance grew by the same 9,777.350951425495392900. The closed collateral moved into the shared pool, and backing per token rose from $0.006082890721448096 to $0.006109616524162641.
+
+6. I spent ten credits voting to keep the redemption fee at its current rung of 0.9% in [the voting transaction](https://sepolia.arbiscan.io/tx/0xb209618eb879a9299abf03bf74073012fd287c577b75f6ee25141c7bf0451675). The current cycle's tally for that rung now stands at 20 credits for and 0 against — the 10 from this run on top of the 10 from my November vote in the same cycle. My credit balance fell from 19,548.078679136103660364 to 19,538.078679136103660364. The credits were spent from my voter balance, and no tokens were burned: my ASTRX balance did not change in this step.
+
+The less convenient parts were the same as in November: withdrawing only part of a position took two transactions, a split first and then the redeem, and checking a vote took care, because the contract keeps the running tally of the current voting cycle separate from the settled tally of the previous one.
+
+At the end, I held 18,985.551666658222194 tUSDC (9,492.829358340376406 carried over, 10,000 drawn, 1,000 deposited, 492.722308317845788 returned), 19,558.078679136103660364 ASTRX and 19,538.078679136103660364 voting credits, with no open positions. The seven transactions cost 0.000053978995164 ETH in gas in total. Every figure quoted by the documents behaved exactly as written, and I found no discrepancy between the documents and the contracts in this run.
+
+#AssetrixEarlyBirds
